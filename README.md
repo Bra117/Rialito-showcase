@@ -5,12 +5,12 @@
 <h1 align="center">Rialito</h1>
 
 <p align="center">
-  Gestor de finanzas personales: metas de ahorro, patrimonio neto, gastos fijos y hormiga,<br/>
-  auto-préstamos y tasas de cambio en tiempo real (BCV, Binance, Euro).
+  Gestor de finanzas personales pensado para Venezuela: metas de ahorro, patrimonio neto,<br/>
+  plan por periodo de cobro, gastos multi-moneda, deudas, inversiones cripto (DCA) y tasas en tiempo real (BCV, Binance P2P, Euro).
 </p>
 
 <p align="center">
-  <a href="https://rialito.webtrader.trade">🔗 Sitio del proyecto</a> ·
+  <a href="https://rialito.webtrader.trade/?v=3">🔗 Sitio del proyecto</a> ·
   <a href="https://rialito.webtrader.trade/app/">📱 Probar la app en la web</a> ·
   <a href="https://rialito-app.webtrader.trade">👥 Página para usuarios</a>
 </p>
@@ -19,36 +19,37 @@
 
 ---
 
-## Capturas reales
+## Capturas reales de la app
 
 <p align="center">
-  <img src="screenshots/hero.png" width="600" /><br/>
-  <img src="screenshots/conversor.png" width="290" />
-  <img src="screenshots/gastos-categoria.png" width="290" /><br/>
-  <img src="screenshots/features.png" width="600" />
+  <img src="screenshots/inicio.png" width="195" alt="Inicio y Patrimonio" />
+  <img src="screenshots/gastos.png" width="195" alt="Gastos y Distribución" />
+  <img src="screenshots/plan.png" width="195" alt="Plan de gastos" />
+  <img src="screenshots/tasas.png" width="195" alt="Tasas de Cambio y Conversor" />
 </p>
 
 ## Qué hace
 
-- **Meta Maestra & Patrimonio**: objetivo de ahorro y balance neto consolidado en Bolívares y Dólares, con gráficos de progreso.
-- **Gastos Fijos y Hormiga**: categorización con conversión dinámica de moneda (BCV, Euro, Binance) y distribución por categoría.
-- **Auto-Préstamos**: pide prestado de tus propios ahorros y sigue las devoluciones sin perder de vista tu liquidez real.
-- **Inversiones & ROI**: registro de activos y rendimiento frente al capital aportado.
-- **Tasas en tiempo real**: BCV, Euro y Binance P2P con tendencias, historial y conversor rápido integrado.
-- **Seguridad & Backups**: bloqueo biométrico o por PIN (hash SHA-256), respaldo import/export cifrado por contraseña.
+- **Inicio, Patrimonio & Próximos 30 días**: balance neto consolidado en Dólares (tasa Binance P2P) y Bolívares, tarjeta de compromisos próximos a vencer, registro rápido (`+`) y asistente financiero interactivo (Buhorro).
+- **Plan de gastos por periodo de cobro**: reparte tu ingreso en **Hogar, Transporte, Personal y Ocio**, adaptado a cobro **Mensual, Quincenal o Semanal**, con sugerencias inteligentes de topes y cálculo exacto de libre por día.
+- **Gastos Fijos, Esporádicos & Comercios**: conversión dinámica en 5 monedas (**BCV, Euro, Binance P2P, Banco y Bolívares**), pagos parciales (*"En proceso"*), plantillas rápidas, búsqueda/filtros, escaneo de tickets con cámara (OCR), lista de compras inteligente e inflación por producto.
+- **Metas de ahorro & Auto-préstamos**: seguimiento de metas con aporte sugerido, rescate desde ahorros propios sin perder visibilidad de liquidez y celebración de avances.
+- **Inversiones cripto & Modo Recuperación**: portafolio con precio promedio, **simulador de recompra (DCA)**, alertas de venta al alza (≥ precio objetivo), pérdidas por comisión P2P y prioridad automática de recuperación ante pérdidas.
+- **Préstamos & Deudas ("Me deben" / "Debo")**: abonos parciales, fechas límite, recordatorios y registro automático en el historial financiero.
+- **Tasas en tiempo real & Exportación**: actualización automática de BCV, Euro y Binance P2P con historial gráfico, conversor rápido, simulador de devaluación y exportación mensual en **PDF** y **CSV**.
+- **Seguridad & Respaldo en la nube**: desbloqueo biométrico o por PIN cifrado, cuenta opcional con **historial de hasta 5 versiones de respaldo** en PostgreSQL y recuperación de contraseña por correo.
 
 ## Arquitectura
 
-100% local — sin backend propio. Todos los datos viven en el dispositivo del usuario.
+Aplicación móvil y web (**Flutter**) con funcionamiento offline-first en el dispositivo y sincronización opcional con backend propio (**Node.js + Express + PostgreSQL**):
 
-- **App**: Flutter, persistencia con `SharedPreferences`.
-- **Tareas en segundo plano**: `Workmanager` para actualizar tasas de cambio periódicamente.
-- **Seguridad**: `local_auth` (biometría/PIN), hash SHA-256.
-- **Estado**: `Provider`.
+- **App**: Flutter (Android APK + Web), persistencia local con `SharedPreferences` y `flutter_secure_storage`, OCR con Google ML Kit, widgets de inicio en Android (`home_widget`), notificaciones locales (`awesome_notifications`) y gráficos (`fl_chart`).
+- **Backend**: API REST en Node.js + Express + PostgreSQL con autenticación JWT, límite de payload por ruta, backups versionados (últimas 5 versiones) y proxy resiliente para Binance P2P.
+- **Infraestructura**: Ubuntu VPS con Nginx, PM2, HTTPS y Cloudflare; landing pública y política de privacidad en `rialito-app.webtrader.trade`.
 
 ## Stack técnico
 
-`Flutter` · `Dart` · `Provider` · `Workmanager` · `SharedPreferences` · `local_auth`
+`Flutter` · `Dart` · `Node.js` · `Express` · `PostgreSQL` · `Nginx` · `PM2` · `Provider` · `Workmanager` · `Google ML Kit` · `AdMob`
 
 ---
 
